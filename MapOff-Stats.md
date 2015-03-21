@@ -1,12 +1,23 @@
 # Goal
 
+Friday March 27 is the [Map Off](http://mapgive.state.gov/events/mapoff/). We want real time visualization of mapping stats. This work can inform a more stable platform for event and project stats in the future.
+
 # Data
 
 ## Changesets
 
+Changesets are collected in "realtime" by [osm-meta-util](https://github.com/mikelmaron/osm-meta-util). osm-meta-util is a node script to read changeset replication files, and convert to JSON. I've forked this to filter changesets to a list of tags, passed on command line; and to update a mongodb.
+
+The mongodb conforms to what is used by [osm-history](https://github.com/mikelmaron/osm-history). osm-history is a Ruby project for analysing OSM data loaded into mongodb; and generating and visualizing the results in JSON.
+
+My fork of osm-history has an additional rake task to execute osm-meta-util, with changeset_tags specified in the configuration.
+
 ## Features
 
+Currently, only changesets are created. There are at least two ways to approach this. First would be another rake task, called periodically by cron, which would hit the API to collect features in each changeset, then mark each changeset as done in the changeset collection. Another would be a script (node or ruby) which would periodically hit the replication files, and load any features belonging to any changesets in the database. 
+
 # Questions
+
 
 # Charts
 
