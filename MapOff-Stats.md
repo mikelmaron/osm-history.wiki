@@ -4,6 +4,10 @@ Friday March 27 is the [Map Off](http://mapgive.state.gov/events/mapoff/). We wa
 
 # Data
 
+The OSMTM automatically sets changeset comments for mappers. There is a unique one for each project (need a list of these). There should also be #MapOff in each one.
+
+Over the day of the MapOff (and maybe a few days before), data will be collected, processed, visualized.
+
 ## Changesets
 
 Changesets are collected in "realtime" by [osm-meta-util](https://github.com/mikelmaron/osm-meta-util). osm-meta-util is a node script to read changeset replication files, and convert to JSON. I've forked this to filter changesets to a list of tags, passed on command line; and to update a mongodb.
@@ -18,6 +22,14 @@ Currently, only changesets are created. There are at least two ways to approach 
 
 # Questions
 
+* total number of changesets per tag
+* total number of nodes/ways/relations per tag
+* total number of roads/buildings etc per tag
+* all of the above, plotted over time
+* all of the above, but aggregated for GWU vs GMU tasks
+* all of the above, per user
+* map showing each users exact edits.
 
 # Charts
 
+osm-history will produce JSON files. We need static html/css/js to load this JSON and build charts. Bonus for updating in browser.
