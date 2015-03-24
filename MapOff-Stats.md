@@ -1,3 +1,5 @@
+Demo at http://ec2-54-242-150-21.compute-1.amazonaws.com/osm-history/chart.html
+
 # Goal
 
 Friday March 27 is the [Map Off](http://mapgive.state.gov/events/mapoff/). We want real time visualization of mapping stats. This work can inform a more stable platform for event and project stats in the future.
@@ -19,6 +21,8 @@ I've forked this to filter changesets to a list of tags, passed on command line;
 The mongodb conforms to what is used by [osm-history](https://github.com/mikelmaron/osm-history). osm-history is a Ruby project for analysing OSM data loaded into mongodb; and generating and visualizing the results in JSON.
 
 My fork of osm-history has an additional rake task to execute osm-meta-util, with changeset_tags specified in the configuration.
+
+''This is now running on the server. There is no monitoring of the process. And it is adding changesets it should not ... why? Extra space.''
 
 ## Features
 
