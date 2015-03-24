@@ -22,7 +22,7 @@ The mongodb conforms to what is used by [osm-history](https://github.com/mikelma
 
 My fork of osm-history has an additional rake task to execute osm-meta-util, with changeset_tags specified in the configuration.
 
-''This is now running on the server. There is no monitoring of the process. And it is adding changesets it should not ... why? Extra space.''
+_This is now running on the server. There is no monitoring of the process. And it is adding changesets it should not ... why? Extra space._
 
 ## Features
 
