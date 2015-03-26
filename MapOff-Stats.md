@@ -1,10 +1,9 @@
-Demo at http://ec2-54-242-150-21.compute-1.amazonaws.com/osm-history/chart.html
 
 # Goal
 
 Friday March 27 is the [Map Off](http://mapgive.state.gov/events/mapoff/). We want real time visualization of mapping stats. This work can inform a more stable platform for event and project stats in the future.
 
-I have the basic flow of what I laid out below working in my dev environment. Need to also determine where it will be hosted in production.
+Demo at http://ec2-54-242-150-21.compute-1.amazonaws.com/osm-history/chart.html
 
 # Data
 
@@ -22,12 +21,18 @@ The mongodb conforms to what is used by [osm-history](https://github.com/mikelma
 
 My fork of osm-history has an additional rake task to execute osm-meta-util, with changeset_tags specified in the configuration.
 
+   rake import:realtime mapoff-awconfig.yml
+
 _This is now running on the server. There is no monitoring of the process. And it is adding changesets it should not ... why? Extra space._
 
 _Also, need to make sure collection structure matches what's in osm-history. Especially indexing_
 ## Features
 
 Currently, only changesets are created by osm-meta-util; need to get the features also. There are at least two ways to approach this. First would be another rake task, called periodically by cron, which would hit the API to collect features in each changeset, then mark each changeset as done in the changeset collection. Another would be a script (node or ruby) which would periodically hit the replication files, and load any features belonging to any changesets in the database. 
+
+Now implemented in osm-history is the first approach. It collects nodes and ways listed in a changeset, and retrieves all referenced nodes. It does not handle relations, nor does it handle deletes.
+
+    rake import:nodeways mapoff-awconfig.yml
 
 # Questions
 
