@@ -49,3 +49,10 @@ These are the questions we'd ideally like to answer. These are run within osm-hi
 # Charts
 
 osm-history will produce JSON files. We need static html/css/js to load this JSON and build charts. Bonus for updating in browser.
+
+# Lessons
+
+* Add collection to mongodb that is list of active changeset tags to collect. osm-meta-util will consult each request. This makes it more flexible to add/remove tags, without restarting the single changeset monitoring process.
+* Add additional process to monitor OSMTM api, creation/completion of projects. Matches the active changeset list in mongodb to active projects in OSMTM, and active projects in osm-history configuration.
+* Each OSMTM project has an osm-history config (perhaps), with a results directory. Another option would be to add ability to osm-history config to consult the OSMTM active project collection in mongodb, and run questions for all those.
+* Need to merge all these changes with osm-history config, and rename ... osm-history is getting confusing. osm-epic!
